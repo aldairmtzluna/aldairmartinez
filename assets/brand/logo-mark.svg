@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Aldair Martinez monogram</title>
+  <desc id="desc">A yellow geometric badge with a custom A monogram, a spark and code bars.</desc>
+  <defs>
+    <linearGradient id="am-gold" x1="8" y1="4" x2="58" y2="61" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD977"/>
+      <stop offset=".48" stop-color="#FFB803"/>
+      <stop offset="1" stop-color="#D99300"/>
+    </linearGradient>
+    <linearGradient id="am-light" x1="8" y1="4" x2="32" y2="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#am-gold)"/>
+  <path d="M4 21C4 10.5 10.5 4 21 4h18L10 48c-3.8 5.3-6 7.2-6 2V21Z" fill="url(#am-light)"/>
+  <path fill="#0A0A0A" fill-rule="evenodd" d="M30.7 8.2c1.1 0 2.1.65 2.55 1.66l12.6 30.9c.65 1.6-.52 3.36-2.24 3.36h-6.27c-1.05 0-1.98-.66-2.33-1.65l-1.77-4.72h-9.9l-1.77 4.72c-.35.99-1.28 1.65-2.33 1.65h-6.27c-1.72 0-2.89-1.76-2.24-3.36l12.6-30.9a2.73 2.73 0 0 1 2.55-1.66h2.82Zm-1.41 8.25-3.99 10.62h7.98L29.29 16.47Z"/>
+  <circle cx="49.2" cy="13.2" r="3.05" fill="#0A0A0A"/>
+  <path d="M16.8 51.1h8.4M29.5 51.1h8.4M42.2 51.1h5.1" fill="none" stroke="#0A0A0A" stroke-width="2.35" stroke-linecap="round"/>
+</svg>

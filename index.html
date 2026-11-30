@@ -1,246 +1,859 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="es" data-theme="dark">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="Start your development with Meyawo landing page.">
-    <meta name="author" content="Devcrud">
-    <title>Aldair Martinez</title>
-    <!-- font icons -->
-    <link rel="stylesheet" href="assets/vendors/themify-icons/css/themify-icons.css">
-    <link href='https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css' rel='stylesheet'>
-    <!-- Bootstrap + Meyawo main styles -->
-    <link rel="stylesheet" href="assets/css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portafolio de Aldair Martinez, Senior Engineer. Productos web y móviles, APIs, datos y experiencias digitales. Backend Senior en PROMASS.">
+  <meta name="author" content="Aldair Martinez Luna">
+  <meta name="theme-color" content="#080808" id="metaThemeColor">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aldair Martinez — Senior Engineer">
+  <meta property="og:description" content="Interfaces, APIs y datos. Productos digitales que llegan a producción y se sienten simples.">
+  <meta name="twitter:card" content="summary">
+  <title>Aldair Martinez — Senior Engineer</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/brand/logo-mark.svg">
+  <link rel="preload" as="image" href="assets/imgs/perfil.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('am-theme');
+        var theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark';
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      } catch (error) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+
+  <link rel="stylesheet" href="assets/css/site.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Aldair Martinez Luna",
+    "jobTitle": "Senior Engineer",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "PROMASS"
+    },
+    "email": "mailto:martinezl.aldair2@gmail.com",
+    "sameAs": [
+      "https://github.com/aldairmtzluna",
+      "https://www.linkedin.com/in/aldair-martinez/"
+    ],
+    "knowsAbout": [
+      "React", "TypeScript", "Node.js", "PHP", "Python", "Laravel", "Django",
+      "PostgreSQL", "SQL Server", "MongoDB", "Docker", "Kubernetes",
+      "Google Cloud", "AWS", "React Native", "Flutter"
+    ]
+  }
+  </script>
 </head>
 
-<body data-spy="scroll" data-target=".navbar" data-offset="40" id="home">
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
 
-    <!-- Page Navbar -->
-    <nav class="custom-navbar" data-spy="affix" data-offset-top="20">
-        <div class="container">
-            <a class="logo" href="#">Aldair Martinez</a>
-            <ul class="nav">
-                <li class="item">
-                    <a class="link" href="#home">Inicio</a>
-                </li>
-                <li class="item">
-                    <a class="link" href="#about">Acerca de</a>
-                </li>
-                <li class="item">
-                    <a class="link" href="#portfolio">Portfolio</a>
-                </li>
-                <li class="item">
-                    <a class="link" href="#contact">Contacto</a>
-                </li>
-            </ul>
-            <a href="javascript:void(0)" id="nav-toggle" class="hamburger hamburger--elastic">
-                <div class="hamburger-box">
-                    <div class="hamburger-inner"></div>
-                </div>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.7 5.5 3.7 9s-1.3 6.5-3.7 9c-2.4-2.5-3.7-5.5-3.7-9S9.6 5.5 12 3Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.2 4.2L19 6.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M7 13h4M7 16.5h7M15 13h2"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M15 15h2v2h-2zM19 19h2v2h-2zM19 14v2M14 20v1M12 4v3M4 12h3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10 5h4M11 18.5h2"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.554V9h3.565v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647"/></symbol>
+  </svg>
+
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Aldair Martinez — Inicio">
+        <img class="brand-mark" src="assets/brand/logo-mark.svg" alt="" width="44" height="44">
+        <span class="brand-copy">
+          <span class="brand-name">ALDAIR <strong>MARTINEZ</strong></span>
+          <span class="brand-role" data-i18n="brand.role">SENIOR ENGINEER</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Navegación principal" data-i18n-aria="nav.aria">
+        <a class="nav-link" href="#home" data-nav-link="home"><span data-i18n="nav.home">Inicio</span></a>
+        <a class="nav-link" href="#about" data-nav-link="about"><span data-i18n="nav.about">Perfil</span></a>
+        <a class="nav-link" href="#experience" data-nav-link="experience"><span data-i18n="nav.experience">Experiencia</span></a>
+        <a class="nav-link" href="#work" data-nav-link="work"><span data-i18n="nav.work">Proyectos</span></a>
+        <a class="nav-link" href="#stack" data-nav-link="stack"><span data-i18n="nav.stack">Stack</span></a>
+        <a class="nav-link" href="#contact" data-nav-link="contact"><span data-i18n="nav.contact">Contacto</span></a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="header-control lang-toggle" id="langToggle" type="button" aria-label="Cambiar a inglés" title="Cambiar a inglés">
+          <svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg>
+          <span class="lang-current" id="langCurrent">ES</span>
+          <span class="lang-sep">/</span>
+          <span class="lang-next" id="langNext">EN</span>
+        </button>
+
+        <button class="header-control theme-toggle" id="themeToggle" type="button" aria-label="Activar tema claro" title="Activar tema claro">
+          <svg class="icon theme-icon theme-icon--sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+          <svg class="icon theme-icon theme-icon--moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+        </button>
+
+        <a class="header-cta" href="#contact">
+          <span data-i18n="nav.cta">Hablemos</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menú">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true" inert>
+    <div class="mobile-menu-inner">
+      <nav class="mobile-nav" aria-label="Navegación móvil" data-i18n-aria="nav.ariaMobile">
+        <a href="#home" class="mobile-nav-link"><span class="mobile-nav-index">01</span><span data-i18n="nav.home">Inicio</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+        <a href="#about" class="mobile-nav-link"><span class="mobile-nav-index">02</span><span data-i18n="nav.about">Perfil</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+        <a href="#experience" class="mobile-nav-link"><span class="mobile-nav-index">03</span><span data-i18n="nav.experience">Experiencia</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+        <a href="#work" class="mobile-nav-link"><span class="mobile-nav-index">04</span><span data-i18n="nav.work">Proyectos</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+        <a href="#stack" class="mobile-nav-link"><span class="mobile-nav-index">05</span><span data-i18n="nav.stack">Stack</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+        <a href="#contact" class="mobile-nav-link"><span class="mobile-nav-index">06</span><span data-i18n="nav.contact">Contacto</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      </nav>
+      <div class="mobile-menu-foot">
+        <a href="mailto:martinezl.aldair2@gmail.com">martinezl.aldair2@gmail.com</a>
+        <div class="social-row">
+          <a class="social-icon-link" href="https://github.com/aldairmtzluna" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon"><use href="#i-github"></use></svg></a>
+          <a class="social-icon-link" href="https://www.linkedin.com/in/aldair-martinez/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"></use></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="hero-glow" id="heroGlow" aria-hidden="true"></div>
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-ring hero-ring--one" aria-hidden="true"></div>
+      <div class="hero-ring hero-ring--two" aria-hidden="true"></div>
+
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">
+            <span class="eyebrow-dot"></span>
+            <span data-i18n="hero.eyebrow">Senior Engineer · Backend @ PROMASS</span>
+          </p>
+
+          <h1 class="hero-title reveal">
+            <span data-i18n="hero.titleA">Software que se siente</span>
+            <em data-i18n="hero.titleAccent">simple.</em>
+          </h1>
+
+          <p class="hero-intro reveal" data-i18n="hero.intro">
+            Interfaces cuidadas, APIs sólidas y datos que sostienen operaciones reales. Hoy trabajo como Backend Senior en PROMASS, construyendo para Liverpool y Suburbia.
+          </p>
+
+          <div class="hero-actions reveal">
+            <a class="btn btn--primary" href="#changing">
+              <span data-i18n="hero.ctaWork">Explorar proyectos</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
             </a>
-        </div>
-    </nav><!-- End of Page Navbar -->
+            <a class="btn btn--ghost" href="#contact">
+              <span data-i18n="hero.ctaContact">Hablemos</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </a>
+          </div>
 
-    <!-- page header -->
-    <header id="home" class="header">
-        <div class="overlay"></div>
-        <div class="header-content container">
-            <h1 class="header-title">
-                <span class="down">Yo soy Aldair Martinez</span>
-            </h1>
-            <p class="header-subtitle">Desarrollador web Jr.</p>
-
-            <button class="btn btn-primary"><a href="#portfolio" style="text-decoration: none; color: white; list-style: none;">Visita mi portafolio</a></button>
-        </div>
-    </header><!-- end of page header -->
-
-    <!-- about section -->
-    <section class="section pt-0" id="about">
-        <!-- container -->
-        <div class="container text-center">
-            <!-- about wrapper -->
-            <div class="about">
-                <div class="about-img-holder">
-                    <img src="" class="about-img">
-                </div>
-                <div class="about-caption">
-                    <p class="section-subtitle">¿Quién soy ??</p>
-                    <h2 class="section-title mb-3">Acerca de mi</h2>
-                    <p>
-                        Desarrollador web Jr. creativo y provisor con capacidades para crear sitios
-                        web, y aplicaciones web para clientes con visiones y demandas
-                        desafiantes, con capacidad analítica y habilidades para la resolución de
-                        problemas, organización, verificación de códigos y programación.
-                        <br>
-                        Manejo de los lenguajes de programación php - Laravel, JavaScript- React, React Native, Vue, NextJs, TypeScript, Python-Django, Dart - Flutter, Node.
-                    </p>
-                    <button class="btn-rounded btn btn-outline-primary mt-4"><a href="https://drive.google.com/file/d/1mxHZd66cxPyYnRNIOJ8Y0oaR3nGnuPoM/view?usp=drive_link" target="_blank">Descargar CV</a></button>
-                </div>
-            </div><!-- end of about wrapper -->
-        </div><!-- end of container -->
-    </section> <!-- end of about section -->
-
-    <!-- service section -->
-    <section class="section" id="service">
-        <div class="container text-center">
-            <p class="section-subtitle">¿Lo que hago?</p>
-            <h6 class="section-title mb-6">Servicios</h6>
-            <!-- row -->
-            <div class="row">
-                <div class="col-md-6 col-lg-3">
-                    <div class="service-card">
-                        <div class="body">
-                            <img src="assets/imgs/file-js-solid-72.png"
-                                alt="Download free bootstrap 4 landing page, free boootstrap 4 templates, Download free bootstrap 4.1 landing page, free boootstrap 4.1.1 templates, meyawo Landing page"
-                                class="icon">
-                            <h6 class="title">Adaptaciones y rediseños de sitios web</h6>
-                            <p class="subtitle">cumplir con estándares html,
-                                css, JavaScript.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="service-card">
-                        <div class="body">
-                            <img src="assets/imgs/desktop-regular-72.png" class="icon">
-                            <h6 class="title">• Maquetación, programación de sitios web.</h6>
-                            <p class="subtitle">JavaScript, vue, nextjs, ts, django, node
-                                php, adaptables a todo tipo de dispositivos.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="service-card">
-                        <div class="body">
-                            <img src="assets/imgs/data-regular-96.png" class="icon">
-                            <h6 class="title">Uso de bases de datos relacionales
-                                SQL.</h6>
-                            <p class="subtitle">Bases de datos relacionales en mysql, sqlserver, PostgreSQL, mongoDb.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="service-card">
-                        <div class="body">
-                            <img src="assets/imgs/github-logo-72.png"
-                                alt="Download free bootstrap 4 landing page, free boootstrap 4 templates, Download free bootstrap 4.1 landing page, free boootstrap 4.1.1 templates, meyawo Landing page"
-                                class="icon">
-                            <h6 class="title">Uso de Git y GitHub</h6>
-                            <p class="subtitle">Gestionar proyectos en GIT.</p>
-                        </div>
-                    </div>
-                </div>
-            </div><!-- end of row -->
-        </div>
-    </section><!-- end of service section -->
-
-    <!-- portfolio section -->
-    <section class="section" id="portfolio">
-        <div class="container text-center">
-            <p class="section-subtitle">Mi trabajo</p>
-            <h6 class="section-title mb-6">Portfolio</h6>
-            <!-- row -->
-            <div class="row">
-                <div class="col-md-4">
-                    <a href="enfabebe" class="portfolio-card">
-                        <img src="assets/imgs/enfabebe/1.png" class="portfolio-card-img" style="height: 350px; object-fit: cover;">
-                            <span class="portfolio-card-overlay">
-                            <span class="portfolio-card-caption">
-                                <h4>enfabebe</h5>
-                            </span>
-                        </span>
-                    </a>
-                </div>
-                <div class="col-md-4">
-                    <a href="pam" target="_blank" class="portfolio-card">
-                        <img class="portfolio-card-img" src="assets/imgs/PAM.png" class="img-responsive rounded" style="height: 350px; object-fit: cover;">
-                        <span class="portfolio-card-overlay">
-                            <span class="portfolio-card-caption">
-                                <h4>PAM SICT</h5>
-                            </span>
-                        </span>
-                    </a>
-                </div>
-                <div class="col-md-4">
-                    <a href="dalton" target="" class="portfolio-card">
-                        <img class="portfolio-card-img" src="assets/imgs/daltonseminuevos/1.png" class="img-responsive rounded" style="height: 350px; object-fit: cover;">
-                            <span class="portfolio-card-overlay">
-                            <span class="portfolio-card-caption">
-                                <h4>daltonseminuevos</h5>
-                            </span>
-                        </span>
-                    </a>
-                </div>
-
-                <div class="col-md-4">
-                    <a href="scalperstudio" target="" class="portfolio-card">
-                        <img class="portfolio-card-img" src="assets/imgs/scalperstudio/1.png" class="img-responsive rounded" style="height: 350px; object-fit: cover;">
-                            <span class="portfolio-card-overlay">
-                            <span class="portfolio-card-caption">
-                                <h4>scalperstudio</h5>
-                            </span>
-                        </span>
-                    </a>
-                </div>
-                <div class="col-md-4">
-                    <a href="soad" target="" class="portfolio-card">
-                        <img class="portfolio-card-img" src="assets/imgs/soad/1.png" class="img-responsive rounded" style="height: 350px; object-fit: cover;">
-                            <span class="portfolio-card-overlay">
-                            <span class="portfolio-card-caption">
-                                <h4>SOAD</h5>
-                            </span>
-                        </span>
-                    </a>
-                </div>
-                <div class="col-md-4">
-                    <a href="siapco" target="" class="portfolio-card">
-                        <img class="portfolio-card-img" src="assets/imgs/SIAPCO/Logo_SEM.jpg" class="img-responsive rounded" style="height: 350px; object-fit: cover;">
-                            <span class="portfolio-card-overlay">
-                            <span class="portfolio-card-caption">
-                                <h4>SIAPCO</h5>
-                            </span>
-                        </span>
-                    </a>
-                </div>
-                <div class="col-md-4" style="margin-top: 30px;">
-                    <a href="GpsAnywhere" target="" class="portfolio-card">
-                        <img class="portfolio-card-img" src="assets/imgs/GpsAnywhere/lg2.png" class="img-responsive rounded" style="height: 350px; object-fit: cover;">
-                            <span class="portfolio-card-overlay">
-                            <span class="portfolio-card-caption">
-                                <h4>Gps Anywhere</h5>
-                            </span>
-                        </span>
-                    </a>
-                </div>
-            </div><!-- end of row -->
-        </div><!-- end of container -->
-    </section> <!-- end of portfolio section -->
-
-    <!-- footer -->
-    <div class="container">
-        <footer class="footer">
-            <p class="mb-0">2025 © Aldair Martinez Luna
-            </p>
-            <div class="social-links text-right m-auto ml-sm-auto">
-                <a href="https://www.facebook.com/aldair.martinez.9634" target="_blank" class="link"><i class="ti-facebook"></i></a>
-                <a href="https://www.instagram.com/aldair_mtzluna/" target="_blank" class="link"><i class="ti-instagram"></i></a>
-                <a href="https://github.com/aldairmtzluna" target="_blank" class="link"><i class='bx bxl-github'></i></a>
-                <a href=mailto:martinezl.aldair2@gmail.com target="_blank" class="link"><i class='bx bx-envelope'></i></a>
+          <div class="hero-stats reveal">
+            <div class="hero-stat">
+              <span class="hero-stat-value">08</span>
+              <span class="hero-stat-label" data-i18n="hero.statProjects">proyectos seleccionados</span>
             </div>
-        </footer>
-    </div> <!-- end of page footer -->
+            <div class="hero-stat">
+              <span class="hero-stat-value hero-stat-value--text">Full stack</span>
+              <span class="hero-stat-label" data-i18n="hero.statEndToEnd">de la interfaz a los datos</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-value hero-stat-value--text">PROMASS</span>
+              <span class="hero-stat-label" data-i18n="hero.statCurrent">backend senior, hoy</span>
+            </div>
+          </div>
+        </div>
 
-    <!-- core  -->
-    <script src="assets/vendors/jquery/jquery-3.4.1.js"></script>
-    <script src="assets/vendors/bootstrap/bootstrap.bundle.js"></script>
+        <div class="hero-visual">
+          <div class="portrait-stage">
+            <div class="portrait-shell reveal">
+              <figure class="portrait-frame">
+                <img src="assets/imgs/perfil.jpg" alt="Retrato de Aldair Martinez" width="532" height="769" loading="eager" fetchpriority="high" decoding="async" data-i18n-alt="hero.photoAlt">
+                <div class="portrait-shade"></div>
+                <figcaption class="portrait-caption">
+                  <span class="portrait-name">Aldair Martinez</span>
+                  <span class="portrait-role" data-i18n="hero.photoRole">Senior Engineer</span>
+                </figcaption>
+              </figure>
+              <div class="portrait-corner" aria-hidden="true"></div>
+            </div>
 
-    <!-- bootstrap 3 affix -->
-    <script src="assets/vendors/bootstrap/bootstrap.affix.js"></script>
+            <div class="orbit-badge reveal" aria-hidden="true">
+              <svg viewBox="0 0 120 120">
+                <defs>
+                  <path id="orbitPath" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"></path>
+                </defs>
+                <text>
+                  <textPath href="#orbitPath">SENIOR · PRODUCT ENGINEER · </textPath>
+                </text>
+              </svg>
+              <span class="orbit-star">✦</span>
+            </div>
 
-    <!-- Meyawo js -->
-    <script src="assets/js/scripts.js"></script>
+            <div class="code-float reveal" aria-hidden="true">
+              <div class="code-float-head">
+                <span class="mini-dots"><i></i><i></i><i></i></span>
+                <span>aldair.ts</span>
+              </div>
+              <pre><code><span class="tok-keyword">const</span> <span class="tok-name">developer</span> = {
+  role: <span class="tok-string">''</span>,
+  current: <span class="tok-string">'PROMASS'</span>,
+  focus: [<span class="tok-string">'product'</span>, <span class="tok-string">'systems'</span>],
+  shipping: <span class="tok-bool">true</span>
+};</code></pre>
+            </div>
+          </div>
 
+          <div class="hero-scroll" aria-hidden="true">
+            <span data-i18n="hero.scroll">Desliza para explorar</span>
+            <svg class="icon"><use href="#i-arrow-down"></use></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tech-marquee" aria-hidden="true">
+      <div class="tech-marquee-track">
+        <div class="tech-marquee-group">
+          <span>REACT</span><i>✦</i><span>NODE.JS</span><i>✦</i><span>TYPESCRIPT</span><i>✦</i><span>SQL SERVER</span><i>✦</i><span>REACT NATIVE</span><i>✦</i><span>DOCKER</span><i>✦</i><span>LARAVEL</span><i>✦</i><span>POSTGRESQL</span><i>✦</i><span>KUBERNETES</span><i>✦</i><span>FLUTTER</span><i>✦</i><span>GCP</span><i>✦</i><span>AWS</span><i>✦</i>
+        </div>
+        <div class="tech-marquee-group">
+          <span>REACT</span><i>✦</i><span>NODE.JS</span><i>✦</i><span>TYPESCRIPT</span><i>✦</i><span>SQL SERVER</span><i>✦</i><span>REACT NATIVE</span><i>✦</i><span>DOCKER</span><i>✦</i><span>LARAVEL</span><i>✦</i><span>POSTGRESQL</span><i>✦</i><span>KUBERNETES</span><i>✦</i><span>FLUTTER</span><i>✦</i><span>GCP</span><i>✦</i><span>AWS</span><i>✦</i>
+        </div>
+      </div>
+    </div>
+
+    <section class="section about" id="about">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-kicker"><span class="kicker-index">01</span><span data-i18n="about.kicker">Perfil</span></p>
+          <h2 class="section-title">
+            <span data-i18n="about.titleA">Ingeniería con</span>
+            <em data-i18n="about.titleAccent">criterio de producto.</em>
+          </h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p class="about-lead" data-i18n="about.lead">
+              Disfruto convertir problemas complejos en productos que se sienten obvios.
+            </p>
+            <p data-i18n="about.bodyOne">
+              Construyo de punta a punta: entiendo el flujo, modelo los datos, diseño la API y cuido la interfaz. Esa visión completa es lo que más aporta a un equipo.
+            </p>
+            <p data-i18n="about.bodyTwo">
+              Trabajo con autonomía, comunicación clara y foco en lo que de verdad mueve el producto.
+            </p>
+            <div class="about-actions">
+              <a class="btn btn--outline" href="https://drive.google.com/file/d/1eb9xgKcEDj5GLmFwApwVF8g5NmUc3jWS/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="about.cv">Descargar CV</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="code-window reveal" aria-hidden="true">
+            <div class="code-window-bar">
+              <span class="window-dots"><i></i><i></i><i></i></span>
+              <span class="code-filename">aldair.ts</span>
+              <span class="code-live"><i></i>compiled</span>
+            </div>
+            <pre class="code-body"><code><span class="tok-keyword">const</span> <span class="tok-name">developer</span> = {
+  name: <span class="tok-string">'Aldair Martinez'</span>,
+  role: <span class="tok-string">'Senior'</span>,
+  current: <span class="tok-string">'Backend @ PROMASS'</span>,
+  focus: [<span class="tok-string">'APIs'</span>, <span class="tok-string">'product'</span>, <span class="tok-string">'data'</span>],
+  mindset: <span class="tok-string">'build → learn → refine'</span>
+};</code></pre>
+            <div class="code-window-foot">
+              <span>TypeScript · 0 errors</span>
+              <span>UTF-8</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="principles-grid">
+          <article class="principle-card reveal">
+            <span class="principle-number">01</span>
+            <h3 data-i18n="about.principleOneTitle">Pienso en producto</h3>
+            <p data-i18n="about.principleOneBody">La tecnología solo importa si mejora la experiencia y el negocio.</p>
+          </article>
+          <article class="principle-card reveal">
+            <span class="principle-number">02</span>
+            <h3 data-i18n="about.principleTwoTitle">Ownership real</h3>
+            <p data-i18n="about.principleTwoBody">Del esquema de datos al deploy; me hago cargo del resultado, no solo del ticket.</p>
+          </article>
+          <article class="principle-card reveal">
+            <span class="principle-number">03</span>
+            <h3 data-i18n="about.principleThreeTitle">Sistemas claros</h3>
+            <p data-i18n="about.principleThreeBody">Prefiero soluciones simples, mantenibles y fáciles de evolucionar.</p>
+          </article>
+        </div>
+
+        <div class="timeline reveal">
+          <div class="timeline-head">
+            <span class="section-kicker section-kicker--small"><span data-i18n="about.track">Trayectoria</span></span>
+            <span class="timeline-note" data-i18n="about.trackNote">Una línea, distintas escalas.</span>
+          </div>
+          <div class="timeline-row">
+            <span class="timeline-when" data-i18n="about.now">Ahora</span>
+            <div class="timeline-main">
+              <h3>PROMASS</h3>
+              <p data-i18n="about.rolePromass">Backend Senior</p>
+            </div>
+            <div class="timeline-tags"><span>Retail</span><span>APIs</span></div>
+          </div>
+          <div class="timeline-row">
+            <span class="timeline-when" data-i18n="about.until2025">Hasta 2025</span>
+            <div class="timeline-main">
+              <h3>Telat Group</h3>
+              <p data-i18n="about.roleTelat">Programador Web</p>
+            </div>
+            <div class="timeline-tags"><span>Intranet</span><span>APIs</span></div>
+          </div>
+          <div class="timeline-row">
+            <span class="timeline-when">2023–2024</span>
+            <div class="timeline-main">
+              <h3>SIAPCO</h3>
+              <p data-i18n="about.roleSiapco">Programador Full Stack</p>
+            </div>
+            <div class="timeline-tags"><span>Mobile</span><span>APIs</span></div>
+          </div>
+          <div class="timeline-row">
+            <span class="timeline-when" data-i18n="about.before">Antes</span>
+            <div class="timeline-main">
+              <h3>SICT <span>· UTIC</span></h3>
+              <p data-i18n="about.roleSict">Full Stack Engineer · SOAD &amp; PAM</p>
+            </div>
+            <div class="timeline-tags"><span>GovTech</span><span>Data</span></div>
+          </div>
+          <div class="timeline-row">
+            <span class="timeline-when" data-i18n="about.origin">Origen</span>
+            <div class="timeline-main">
+              <h3>SoDigital</h3>
+              <p data-i18n="about.roleSodigital">Backend Developer · Scalper Studio</p>
+            </div>
+            <div class="timeline-tags"><span>E-commerce</span><span>Backend</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section experience" id="experience">
+      <div class="experience-watermark" aria-hidden="true">CONFIDENTIAL</div>
+      <div class="container">
+        <div class="section-heading section-heading--light reveal">
+          <p class="section-kicker"><span class="kicker-index">02</span><span data-i18n="experience.kicker">Enterprise</span></p>
+          <h2 class="section-title">
+            <span data-i18n="experience.titleA">Escala real.</span>
+            <em data-i18n="experience.titleAccent">Sin capturas.</em>
+          </h2>
+          <p class="section-intro" data-i18n="experience.intro">
+            En PROMASS desarrollo plataformas de retail para Liverpool y Suburbia. Comparto el contexto de mi rol y el tipo de problemas que resuelvo.
+          </p>
+        </div>
+
+        <div class="enterprise-grid">
+          <article class="enterprise-main reveal">
+            <header class="enterprise-head">
+              <span class="enterprise-index">PRM / 01</span>
+              <span class="enterprise-secure"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg><span data-i18n="experience.secure">Confidencial</span></span>
+            </header>
+            <div class="enterprise-main-copy">
+              <p class="enterprise-overline" data-i18n="experience.currentRole">Rol actual</p>
+              <h3>PROMASS</h3>
+              <p class="enterprise-role" data-i18n="experience.promassRole">Backend Senior </p>
+              <p class="enterprise-desc" data-i18n="experience.promassDesc">APIs, integraciones y mantenimiento evolutivo para sistemas de operación retail.</p>
+            </div>
+            <div class="systems-visual" aria-hidden="true">
+              <div class="systems-visual-head">
+                <span>PRM_CORE</span>
+                <span class="systems-status"><i></i>OPERATIONAL</span>
+              </div>
+              <div class="systems-bars">
+                <span style="--h:38%"></span><span style="--h:64%"></span><span style="--h:46%"></span><span style="--h:78%"></span><span style="--h:58%"></span><span style="--h:92%"></span><span style="--h:72%"></span><span style="--h:100%"></span><span style="--h:66%"></span><span style="--h:84%"></span><span style="--h:55%"></span><span style="--h:76%"></span>
+              </div>
+              <div class="systems-labels"><span>API</span><span>DATA</span><span>INTEGRATION</span><span>DELIVERY</span></div>
+            </div>
+            <div class="enterprise-tags"><span>APIs</span><span>Integrations</span><span>Retail systems</span></div>
+          </article>
+
+          <article class="enterprise-client reveal">
+            <header class="enterprise-head">
+              <span class="enterprise-index">CLIENT / 01</span>
+              <span class="enterprise-dot"></span>
+            </header>
+            <h3>Liverpool</h3>
+            <p data-i18n="experience.liverpoolDesc">Productos digitales para operación a gran escala, con foco en estabilidad y continuidad.</p>
+            <div class="client-diagram" aria-hidden="true"><span></span><span></span><span></span><span></span><i></i><i></i><i></i></div>
+            <div class="enterprise-tags"><span>Digital product</span><span>Operations</span><span>Scale</span></div>
+          </article>
+
+          <article class="enterprise-client reveal">
+            <header class="enterprise-head">
+              <span class="enterprise-index">CLIENT / 02</span>
+              <span class="enterprise-dot"></span>
+            </header>
+            <h3>Suburbia</h3>
+            <p data-i18n="experience.suburbiaDesc">Evolución de sistemas que conectan la experiencia de compra con la operación.</p>
+            <div class="client-diagram client-diagram--alt" aria-hidden="true"><span></span><span></span><span></span><span></span><i></i><i></i><i></i></div>
+            <div class="enterprise-tags"><span>Retail</span><span>Services</span><span>Evolution</span></div>
+          </article>
+        </div>
+
+        <div class="confidential-note reveal">
+          <span class="confidential-icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg></span>
+          <p>
+            <strong data-i18n="experience.noteTitle">Ingeniería.</strong>
+            <span data-i18n="experience.noteBody">La experiencia está en las decisiones de ingeniería.</span>
+          </p>
+          <span class="confidential-code">NDA · CLIENT WORK</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section featured" id="changing">
+      <div class="container">
+        <div class="section-heading section-heading--compact reveal">
+          <p class="section-kicker"><span class="kicker-index">03</span><span data-i18n="changing.kicker">Caso destacado</span></p>
+        </div>
+
+        <article class="feature-card reveal">
+          <div class="feature-glow" aria-hidden="true"></div>
+          <div class="feature-copy">
+            <div class="feature-topline">
+              <span class="feature-status"><i></i><span data-i18n="changing.status">En desarrollo · 2026</span></span>
+              <span class="feature-brand"><img src="assets/imgs/changing/logo.png" alt="Changing" width="44" height="44"><span data-i18n="changing.brand">Changing by Lighting</span></span>
+            </div>
+            <h2 class="feature-title">Changing<span>.</span></h2>
+            <p class="feature-tagline" data-i18n="changing.tagline">La jornada, en un solo punto.</p>
+            <p class="feature-desc" data-i18n="changing.desc">Control de asistencias para operaciones reales. Un panel web para administrar personas, horarios y reportes; un kiosco QR para registrar cada movimiento sin fricción.</p>
+
+            <div class="feature-points">
+              <div class="feature-point">
+                <span class="feature-point-icon"><svg class="icon" aria-hidden="true"><use href="#i-dashboard"></use></svg></span>
+                <div><strong data-i18n="changing.pointWebTitle">Panel web</strong><span data-i18n="changing.pointWebDesc">Empleados, roles, horarios y reportes.</span></div>
+              </div>
+              <div class="feature-point">
+                <span class="feature-point-icon"><svg class="icon" aria-hidden="true"><use href="#i-qr"></use></svg></span>
+                <div><strong data-i18n="changing.pointKioskTitle">Kiosco QR</strong><span data-i18n="changing.pointKioskDesc">Checadas rápidas con cámara y feedback.</span></div>
+              </div>
+              <div class="feature-point">
+                <span class="feature-point-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span>
+                <div><strong data-i18n="changing.pointOpsTitle">Operación</strong><span data-i18n="changing.pointOpsDesc">Llamados, tolerancias y sustituciones.</span></div>
+              </div>
+              <div class="feature-point">
+                <span class="feature-point-icon"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg></span>
+                <div><strong data-i18n="changing.pointDataTitle">Datos</strong><span data-i18n="changing.pointDataDesc">Auditoría, historial y exportables.</span></div>
+              </div>
+            </div>
+
+            <div class="feature-tags"><span>React 19</span><span>TypeScript</span><span>Node.js</span><span>SQL Server</span><span>React Native</span></div>
+
+            <div class="feature-actions">
+              <button class="btn btn--primary js-open-project" type="button" data-project="changing" data-slide="0" aria-haspopup="dialog">
+                <span data-i18n="changing.cta">Ver caso completo</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+              </button>
+              <span class="feature-demo-note" data-i18n="changing.demoNote">Interfaz y datos de demostración.</span>
+            </div>
+          </div>
+
+          <div class="feature-visual">
+            <button class="feature-shot feature-shot--dashboard js-open-project" type="button" data-project="changing" data-slide="0" aria-label="Abrir captura del panel web de Changing" data-i18n-aria="changing.imageWebAria" aria-haspopup="dialog">
+              <img src="assets/imgs/changing/dashboard.png" alt="Panel administrativo de Changing" width="1440" height="1000" loading="lazy" decoding="async" data-i18n-alt="changing.imageWebAlt">
+              <span class="shot-expand"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
+            </button>
+            <button class="feature-shot feature-shot--kiosk js-open-project" type="button" data-project="changing" data-slide="1" aria-label="Abrir captura del kiosco QR de Changing" data-i18n-aria="changing.imageKioskAria" aria-haspopup="dialog">
+              <img src="assets/imgs/changing/kiosk.png" alt="Interfaz del kiosco QR de Changing" width="1440" height="1000" loading="lazy" decoding="async" data-i18n-alt="changing.imageKioskAlt">
+              <span class="shot-expand"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
+            </button>
+            <span class="feature-floating-tag" aria-hidden="true"><i></i>ENTRADA · 09:41</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section work" id="work">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-kicker"><span class="kicker-index">04</span><span data-i18n="work.kicker">Proyectos</span></p>
+          <h2 class="section-title">
+            <span data-i18n="work.titleA">Soluciones tecnológicas,</span>
+            <em data-i18n="work.titleAccent">de punta a punta.</em>
+          </h2>
+          <p class="section-intro" data-i18n="work.intro">Aplicaciones web/móviles y sistemas internos.</p>
+        </div>
+
+        <div class="filter-bar reveal" role="group" aria-label="Filtrar proyectos" data-i18n-aria="work.filterAria">
+          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true"><span data-i18n="work.filterAll">Todos</span><span class="filter-count">08</span></button>
+          <button class="filter-btn" type="button" data-filter="fullstack" aria-pressed="false"><span data-i18n="work.filterFullstack">Full stack</span><span class="filter-count">03</span></button>
+          <button class="filter-btn" type="button" data-filter="web" aria-pressed="false"><span data-i18n="work.filterWeb">Web</span><span class="filter-count">03</span></button>
+          <button class="filter-btn" type="button" data-filter="mobile" aria-pressed="false"><span data-i18n="work.filterMobile">Mobile</span><span class="filter-count">02</span></button>
+        </div>
+        <p class="sr-only" id="workStatus" aria-live="polite"></p>
+
+        <div class="project-grid" id="projectGrid">
+          <a class="project-card reveal" href="#work" data-project="changing" data-category="fullstack" aria-haspopup="dialog">
+            <div class="project-media">
+              <img src="assets/imgs/covers/changing.jpg" alt="Vista general de Changing, panel web y kiosco" width="1600" height="1000" loading="lazy" decoding="async" data-i18n-alt="projects.changing.alt">
+              <div class="project-topline"><span class="project-index">01</span><span class="project-type" data-i18n="projects.changing.type">Destacado · Full stack</span></div>
+              <div class="project-hover"><span data-i18n="work.viewCase">Ver caso</span><span class="project-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span></div>
+            </div>
+            <div class="project-content">
+              <div class="project-title-row"><h3>Changing</h3><span class="project-year">2026</span></div>
+              <p data-i18n="projects.changing.meta">Asistencias, horarios y QR en una sola plataforma.</p>
+              <div class="project-tags"><span>React</span><span>Node.js</span><span>SQL Server</span></div>
+            </div>
+          </a>
+
+          <a class="project-card reveal" href="#work" data-project="dalton" data-category="fullstack" aria-haspopup="dialog">
+            <div class="project-media">
+              <img src="assets/imgs/covers/dalton.jpg" alt="Sitio de DaltonSeminuevos" width="1600" height="1000" loading="lazy" decoding="async" data-i18n-alt="projects.dalton.alt">
+              <div class="project-topline"><span class="project-index">02</span><span class="project-type" data-i18n="projects.dalton.type">Full stack · Web</span></div>
+              <div class="project-hover"><span data-i18n="work.viewCase">Ver caso</span><span class="project-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span></div>
+            </div>
+            <div class="project-content">
+              <div class="project-title-row"><h3>DaltonSeminuevos</h3></div>
+              <p data-i18n="projects.dalton.meta">Catálogo, financiamiento y compra de seminuevos.</p>
+              <div class="project-tags"><span>Next.js</span><span>Node.js</span><span>PostgreSQL</span></div>
+            </div>
+          </a>
+
+          <a class="project-card reveal" href="#work" data-project="enfabebe" data-category="web" aria-haspopup="dialog">
+            <div class="project-media">
+              <img src="assets/imgs/covers/enfabebe.jpg" alt="Sitio de Club EnfaBebe" width="1600" height="1000" loading="lazy" decoding="async" data-i18n-alt="projects.enfabebe.alt">
+              <div class="project-topline"><span class="project-index">03</span><span class="project-type" data-i18n="projects.enfabebe.type">Web · Experiencia</span></div>
+              <div class="project-hover"><span data-i18n="work.viewCase">Ver caso</span><span class="project-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span></div>
+            </div>
+            <div class="project-content">
+              <div class="project-title-row"><h3>EnfaBebe</h3></div>
+              <p data-i18n="projects.enfabebe.meta">Contenido y comunidad para acompañar la crianza.</p>
+              <div class="project-tags"><span>Web</span><span>UX</span><span>Responsive</span></div>
+            </div>
+          </a>
+
+          <a class="project-card reveal" href="#work" data-project="siapco" data-category="mobile" aria-haspopup="dialog">
+            <div class="project-media">
+              <img src="assets/imgs/covers/siapco.jpg" alt="Aplicación móvil de SIAPCO" width="1600" height="1000" loading="lazy" decoding="async" data-i18n-alt="projects.siapco.alt">
+              <div class="project-topline"><span class="project-index">04</span><span class="project-type" data-i18n="projects.siapco.type">Mobile · RH</span></div>
+              <div class="project-hover"><span data-i18n="work.viewCase">Ver caso</span><span class="project-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span></div>
+            </div>
+            <div class="project-content">
+              <div class="project-title-row"><h3>SIAPCO</h3></div>
+              <p data-i18n="projects.siapco.meta">RH en el bolsillo: evidencias, nómina y firma digital.</p>
+              <div class="project-tags"><span>React Native</span><span>TypeScript</span><span>PHP</span></div>
+            </div>
+          </a>
+
+          <a class="project-card reveal" href="#work" data-project="gps" data-category="mobile" aria-haspopup="dialog">
+            <div class="project-media">
+              <img src="assets/imgs/covers/gps.jpg" alt="Aplicación móvil GpsAnywhere" width="1600" height="1000" loading="lazy" decoding="async" data-i18n-alt="projects.gps.alt">
+              <div class="project-topline"><span class="project-index">05</span><span class="project-type" data-i18n="projects.gps.type">Mobile · Logística</span></div>
+              <div class="project-hover"><span data-i18n="work.viewCase">Ver caso</span><span class="project-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span></div>
+            </div>
+            <div class="project-content">
+              <div class="project-title-row"><h3>GpsAnywhere</h3></div>
+              <p data-i18n="projects.gps.meta">Rastreo, viajes y operación de flotillas desde el móvil.</p>
+              <div class="project-tags"><span>Mobile</span><span>GPS</span><span>REST</span></div>
+            </div>
+          </a>
+
+          <a class="project-card reveal" href="#work" data-project="pam" data-category="web" aria-haspopup="dialog">
+            <div class="project-media">
+              <img src="assets/imgs/covers/pam.jpg" alt="Plataforma PAM SICT" width="1600" height="1000" loading="lazy" decoding="async" data-i18n-alt="projects.pam.alt">
+              <div class="project-topline"><span class="project-index">06</span><span class="project-type" data-i18n="projects.pam.type">Web · Sector público</span></div>
+              <div class="project-hover"><span data-i18n="work.viewCase">Ver caso</span><span class="project-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span></div>
+            </div>
+            <div class="project-content">
+              <div class="project-title-row"><h3>PAM SICT</h3></div>
+              <p data-i18n="projects.pam.meta">Acuerdos, minutas y oficios con flujo administrativo.</p>
+              <div class="project-tags"><span>PHP</span><span>MySQL</span><span>MVC</span></div>
+            </div>
+          </a>
+
+          <a class="project-card reveal" href="#work" data-project="soad" data-category="fullstack" aria-haspopup="dialog">
+            <div class="project-media">
+              <img src="assets/imgs/covers/soad.jpg" alt="Sistema SOAD de ofuscación de datos" width="1600" height="1000" loading="lazy" decoding="async" data-i18n-alt="projects.soad.alt">
+              <div class="project-topline"><span class="project-index">07</span><span class="project-type" data-i18n="projects.soad.type">Full stack · Datos</span></div>
+              <div class="project-hover"><span data-i18n="work.viewCase">Ver caso</span><span class="project-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span></div>
+            </div>
+            <div class="project-content">
+              <div class="project-title-row"><h3>SOAD</h3></div>
+              <p data-i18n="projects.soad.meta">Protege datos sensibles en ambientes de desarrollo.</p>
+              <div class="project-tags"><span>Django</span><span>PostgreSQL</span><span>SCRUM</span></div>
+            </div>
+          </a>
+
+          <a class="project-card reveal" href="#work" data-project="scalper" data-category="web" aria-haspopup="dialog">
+            <div class="project-media">
+              <img src="assets/imgs/covers/scalper.jpg" alt="Sitio e-commerce Scalper Studio" width="1600" height="1000" loading="lazy" decoding="async" data-i18n-alt="projects.scalper.alt">
+              <div class="project-topline"><span class="project-index">08</span><span class="project-type" data-i18n="projects.scalper.type">Web · E-commerce</span></div>
+              <div class="project-hover"><span data-i18n="work.viewCase">Ver caso</span><span class="project-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span></div>
+            </div>
+            <div class="project-content">
+              <div class="project-title-row"><h3>Scalper Studio</h3></div>
+              <p data-i18n="projects.scalper.meta">E-commerce y agendado para una barbería.</p>
+              <div class="project-tags"><span>E-commerce</span><span>PayPal</span><span>UX</span></div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section stack" id="stack">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-kicker"><span class="kicker-index">05</span><span data-i18n="stack.kicker">Stack</span></p>
+          <h2 class="section-title">
+            <span data-i18n="stack.titleA">Herramientas con</span>
+            <em data-i18n="stack.titleAccent">criterio.</em>
+          </h2>
+          <p class="section-intro" data-i18n="stack.intro">Elijo la tecnología que hace al producto más claro, rápido y mantenible.</p>
+        </div>
+
+        <div class="stack-grid">
+          <article class="stack-card stack-core reveal">
+            <div class="stack-core-copy">
+              <p class="stack-label"><span class="stack-index">CORE / 01</span><span class="stack-badge" data-i18n="stack.coreBadge">Mi núcleo</span></p>
+              <h3 data-i18n="stack.coreTitle">Donde llego más profundo.</h3>
+              <p data-i18n="stack.coreDesc">El stack con el que llevo productos de la idea a producción.</p>
+              <span class="stack-live"><i></i><span data-i18n="stack.coreStatus">Producción, no diapositivas</span></span>
+            </div>
+            <div class="core-tech-grid">
+              <div class="tech tech--core"><span class="tech-icon"><img src="assets/icons/typescript.svg" alt="" width="22" height="22" loading="lazy"></span><span>TypeScript</span></div>
+              <div class="tech tech--core"><span class="tech-icon"><img src="assets/icons/react.svg" alt="" width="22" height="22" loading="lazy"></span><span>React</span></div>
+              <div class="tech tech--core"><span class="tech-icon"><img src="assets/icons/nodejs.svg" alt="" width="22" height="22" loading="lazy"></span><span>Node.js</span></div>
+              <div class="tech tech--core"><span class="tech-icon"><img src="assets/icons/react.svg" alt="" width="22" height="22" loading="lazy"></span><span>React Native</span></div>
+              <div class="tech tech--core"><span class="tech-icon"><img src="assets/icons/sqlserver.svg" alt="" width="22" height="22" loading="lazy"></span><span>SQL Server</span></div>
+              <div class="tech tech--core"><span class="tech-icon"><img src="assets/icons/docker.svg" alt="" width="22" height="22" loading="lazy"></span><span>Docker</span></div>
+            </div>
+          </article>
+
+          <article class="stack-card reveal">
+            <div class="stack-card-head"><span class="stack-index">02</span><span class="stack-capability" data-i18n="stack.frontLabel">Interfaces &amp; mobile</span></div>
+            <h3 data-i18n="stack.frontTitle">Claridad en cada pantalla.</h3>
+            <p data-i18n="stack.frontDesc">Web y apps que priorizan velocidad, accesibilidad y una experiencia que se entiende.</p>
+            <div class="tech-list">
+              <span class="tech"><span class="tech-icon"><img src="assets/icons/html5.svg" alt="" width="18" height="18" loading="lazy"></span>HTML5</span>
+              <span class="tech"><span class="tech-icon"><img src="assets/icons/css3.svg" alt="" width="18" height="18" loading="lazy"></span>CSS3</span>
+              <span class="tech"><span class="tech-icon"><img src="assets/icons/javascript.svg" alt="" width="18" height="18" loading="lazy"></span>JavaScript</span>
+              <span class="tech"><span class="tech-icon"><img src="assets/icons/vue.svg" alt="" width="18" height="18" loading="lazy"></span>Vue</span>
+              <span class="tech"><span class="tech-icon"><img src="assets/icons/vite.svg" alt="" width="18" height="18" loading="lazy"></span>Vite</span>
+              <span class="tech"><span class="tech-icon"><img src="assets/icons/flutter.svg" alt="" width="18" height="18" loading="lazy"></span>Flutter</span>
+              <span class="tech"><span class="tech-icon"><img src="assets/icons/dart.svg" alt="" width="18" height="18" loading="lazy"></span>Dart</span>
+            </div>
+          </article>
+
+          <article class="stack-card reveal">
+            <div class="stack-card-head"><span class="stack-index">03</span><span class="stack-capability" data-i18n="stack.backLabel">Backend &amp; frameworks</span></div>
+            <h3 data-i18n="stack.backTitle">Servicios con estructura.</h3>
+            <p data-i18n="stack.backDesc">APIs y aplicaciones backend pensadas para crecer sin volverse un laberinto.</p>
+            <div class="tech-list">
+              <span class="tech"><span class="tech-icon"><img src="assets/icons/php.svg" alt="" width="18" height="18" loading="lazy"></span>PHP</span>
+              <span class="tech"><span class="tech-icon"><img src="assets/icons/python.svg" alt="" width="18" height="18" loading="lazy"></span>Python</span>
+              <span class="tech"><span class="tech-icon"><img src="assets/icons/laravel.svg" alt="" width="18" height="18" loading="lazy"></span>Laravel</span>
+              <span class="tech"><span class="tech-icon"><img src="assets/icons/codeigniter.svg" alt="" width="18" height="18" loading="lazy"></span>CodeIgniter</span>
+              <span class="tech"><span class="tech-icon"><img src="assets/icons/django.svg" alt="" width="18" height="18" loading="lazy"></span>Django</span>
+            </div>
+          </article>
+
+          <article class="stack-card reveal">
+            <div class="stack-card-head"><span class="stack-index">04</span><span class="stack-capability" data-i18n="stack.dataLabel">Data</span></div>
+            <h3 data-i18n="stack.dataTitle">Datos que responden.</h3>
+            <p data-i18n="stack.dataDesc">Modelos y consultas diseñados alrededor de las preguntas que el negocio necesita contestar.</p>
+            <div class="tech-list">
+              <span class="tech"><span class="tech-icon"><img src="assets/icons/mysql.svg" alt="" width="18" height="18" loading="lazy"></span>MySQL</span>
+              <span class="tech"><span class="tech-icon"><img src="assets/icons/postgresql.svg" alt="" width="18" height="18" loading="lazy"></span>PostgreSQL</span>
+              <span class="tech"><span class="tech-icon"><img src="assets/icons/mongodb.svg" alt="" width="18" height="18" loading="lazy"></span>MongoDB</span>
+            </div>
+          </article>
+
+          <article class="stack-card reveal">
+            <div class="stack-card-head"><span class="stack-index">05</span><span class="stack-capability" data-i18n="stack.cloudLabel">Cloud &amp; delivery</span></div>
+            <h3 data-i18n="stack.cloudTitle">De local a producción.</h3>
+            <p data-i18n="stack.cloudDesc">Contenedores, despliegue y operación para que entregar no sea un evento heroico.</p>
+            <div class="tech-list">
+              <span class="tech"><span class="tech-icon"><img src="assets/icons/kubernetes.svg" alt="" width="18" height="18" loading="lazy"></span>Kubernetes</span>
+              <span class="tech"><span class="tech-icon"><img src="assets/icons/googlecloud.svg" alt="" width="18" height="18" loading="lazy"></span>Google Cloud</span>
+              <span class="tech"><span class="tech-icon"><img src="assets/icons/aws.svg" alt="" width="18" height="18" loading="lazy"></span>AWS</span>
+              <span class="tech"><span class="tech-icon"><img src="assets/icons/git.svg" alt="" width="18" height="18" loading="lazy"></span>Git</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="stack-footnote reveal">
+          <svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>
+          <p data-i18n="stack.note">La herramienta correcta no es la más nueva: es la que hace al producto más claro y al equipo más autónomo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact-orbs" aria-hidden="true"></div>
+      <div class="container contact-grid">
+        <div class="contact-copy reveal">
+          <p class="section-kicker section-kicker--dark"><span class="kicker-index">06</span><span data-i18n="contact.kicker">Contacto</span></p>
+          <h2 class="contact-title">
+            <span data-i18n="contact.titleA">¿Construimos algo que se sienta</span>
+            <em data-i18n="contact.titleAccent">simple?</em>
+          </h2>
+          <p class="contact-intro" data-i18n="contact.intro">Cuéntame del producto o la idea. Si hay un reto, quiero escucharlo.</p>
+          <div class="contact-actions">
+            <a class="contact-mail" href="mailto:martinezl.aldair2@gmail.com">
+              <span class="contact-mail-icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg></span>
+              <span class="contact-mail-text"><small data-i18n="contact.emailLabel">Escríbeme</small><strong>martinezl.aldair2@gmail.com</strong></span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </a>
+            <button class="copy-button" id="copyEmail" type="button" data-email="martinezl.aldair2@gmail.com" aria-label="Copiar correo" title="Copiar correo">
+              <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
+              <span data-i18n="contact.copy">Copiar</span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="contact-side reveal">
+          <div class="contact-availability"><span class="status-dot"></span><span data-i18n="contact.status">Senior Engineer · México</span></div>
+          <a class="contact-link" href="https://drive.google.com/file/d/1eb9xgKcEDj5GLmFwApwVF8g5NmUc3jWS/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="contact.cv">Descargar CV</span><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+          </a>
+          <div class="contact-social">
+            <span class="contact-label" data-i18n="contact.socialLabel">Encuéntrame</span>
+            <a href="https://github.com/aldairmtzluna" target="_blank" rel="noopener noreferrer"><span>GitHub</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+            <a href="https://www.linkedin.com/in/aldair-martinez/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+          </div>
+        </aside>
+      </div>
+      <div class="contact-word" aria-hidden="true">AM</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <img src="assets/brand/logo-mark.svg" alt="" width="44" height="44">
+          <div>
+            <strong>Aldair Martinez</strong>
+            <span data-i18n="footer.tagline">Interfaces, APIs y sistemas que se sienten simples.</span>
+          </div>
+        </div>
+        <div class="footer-actions">
+          <div class="footer-social" aria-label="Redes sociales" data-i18n-aria="footer.socialAria">
+            <a href="https://github.com/aldairmtzluna" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon"><use href="#i-github"></use></svg></a>
+            <a href="https://www.linkedin.com/in/aldair-martinez/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"></use></svg></a>
+            <a href="mailto:martinezl.aldair2@gmail.com" aria-label="Email"><svg class="icon"><use href="#i-mail"></use></svg></a>
+          </div>
+          <a class="back-top" href="#home">
+            <span data-i18n="footer.top">Volver arriba</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Aldair Martinez</span>
+        <span data-i18n="footer.made">Todos los derechos reservados</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="project-dialog" id="projectDialog" aria-labelledby="modalTitle">
+    <div class="dialog-scroll">
+      <button class="dialog-close" id="modalClose" type="button" aria-label="Cerrar proyecto">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+
+      <div class="modal-head">
+        <div class="modal-head-meta">
+          <span class="modal-type" id="modalType"></span>
+          <span class="modal-status" id="modalStatus"></span>
+        </div>
+        <h2 id="modalTitle">Proyecto</h2>
+        <p class="modal-tagline" id="modalTagline"></p>
+      </div>
+
+      <div class="modal-gallery" id="modalGallery" role="region" aria-roledescription="carousel" aria-label="Galería del proyecto">
+        <div class="carousel-stage" id="carouselStage">
+          <div class="carousel-track" id="carouselTrack"></div>
+          <button class="carousel-arrow carousel-arrow--prev" id="carouselPrev" type="button" aria-label="Imagen anterior">
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+          </button>
+          <button class="carousel-arrow carousel-arrow--next" id="carouselNext" type="button" aria-label="Imagen siguiente">
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </button>
+          <span class="carousel-count" id="carouselCount">1 / 1</span>
+        </div>
+        <div class="carousel-bottom">
+          <div class="carousel-caption">
+            <span class="carousel-label" data-i18n="modal.galleryLabel">Galería</span>
+            <p id="carouselCaption"></p>
+          </div>
+          <div class="carousel-thumbs" id="carouselThumbs" aria-label="Miniaturas de la galería"></div>
+        </div>
+      </div>
+
+      <div class="modal-info">
+        <div class="modal-info-main">
+          <p class="modal-description" id="modalDescription"></p>
+          <ul class="modal-highlights" id="modalHighlights"></ul>
+        </div>
+        <aside class="modal-info-side">
+          <p class="modal-label"><span data-i18n="modal.role">Rol</span></p>
+          <p class="modal-role" id="modalRole"></p>
+          <p class="modal-label"><span data-i18n="modal.stack">Stack</span></p>
+          <div class="modal-stack" id="modalStack"></div>
+          <p class="modal-note" id="modalNote"></p>
+        </aside>
+      </div>
+
+      <p class="sr-only" id="carouselLive" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/site.js" defer></script>
 </body>
-
 </html>
